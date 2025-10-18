@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>锋面形成过程</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .content {
+      padding: 20px;
+    }
+    #animation-container {
+      width: 100%;
+      height: 500px;
+      margin: 20px 0;
+      background-color: #000;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>冷气团与暖气团锋面形成过程</h1>
+    <p>通过动画展示冷气团和暖气团交界面的锋面形成及结构特点</p>
+  </header>
+
+  <div class="content">
+    <h2>锋面形成过程动画</h2>
+    <div id="animation-container"></div>
+    <p>点击播放按钮观看锋面形成过程的3D动画。</p>
+    <button onclick="playAnimation()">播放动画</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    function playAnimation() {
+      // 初始化 Three.js 场景
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document.getElementById('animation-container').appendChild(renderer.domElement);
+
+      // 创建简单的 3D 对象（用于模拟气团）
+      const geometry = new THREE.SphereGeometry(5, 32, 32);
+      const material = new THREE.MeshBasicMaterial({ color: 0x0000ff });
+      const sphere = new THREE.Mesh(geometry, material);
+      scene.add(sphere);
+
+      camera.position.z = 50;
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        // 动画效果（例如旋转）
+        sphere.rotation.x += 0.01;
+        sphere.rotation.y += 0.01;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+  </script>
+</body>
+</html>
